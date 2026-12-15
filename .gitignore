@@ -1,0 +1,6 @@
+# Python environment
+.venv/
+__pycache__/
+
+# Written by node test.cjs
+pred.json
