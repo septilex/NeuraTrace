@@ -7,12 +7,12 @@
 
 ### See how a neural network thinks.
 
-Write a number and watch a small neural network read it, neuron by neuron.<br>
+Draw a digit and watch a small neural network read it, neuron by neuron.<br>
 Built from scratch with NumPy and plain JavaScript. One HTML file, no server.
 
 **[Download the app](https://raw.githubusercontent.com/septilex/NeuraTrace/HEAD/Digits.html)** (save the link as `Digits.html`, then open it) · [Screenshots](#screenshots) · [How it works](#how-the-neural-network-works) · [Run it](#installation-and-setup) · [Architecture](docs/ARCHITECTURE.md)
 
-<img src="screenshots/01-drawing-69.png" alt="The NeuroTrace app reading a handwritten 69. The drawing is on the left, the network is in the middle and the answer, 69 at 99.8% sure, is on the right." width="100%">
+<img src="screenshots/01-drawing-9.png" alt="The NeuroTrace app reading a handwritten 9. The drawing is on the left, the network is in the middle and the answer, 9 at 100.0% sure, is on the right." width="100%">
 
 | Held-out accuracy | Learned numbers | Training time | Runtime dependencies |
 | :---: | :---: | :---: | :---: |
@@ -49,10 +49,10 @@ The network is small on purpose. With 2,778 learned numbers, you can inspect eve
 
 ## What NeuroTrace does
 
-You write a number from 0 to 99. As you draw, the page:
+You draw a digit from 0 to 9. As you draw, the page:
 
-1. finds one or two digits in your strokes;
-2. shrinks each digit to an 8 × 8 grid of brightness values;
+1. finds your digit on the paper;
+2. shrinks it to an 8 × 8 grid of brightness values;
 3. passes those 64 values through two hidden layers and an output layer;
 4. shows the predicted digit, its confidence and the signal that produced it.
 
@@ -63,7 +63,6 @@ You can then point at any neuron to see the exact sum behind it, browse the 360 
 **Draw and predict**
 
 - Write with a mouse, pen or finger. The prediction updates with every movement.
-- Read one digit or two. Select either numeral to see how that digit was read.
 - Undo strokes, clear the paper and return to any of your last five drawings.
 
 **Look inside**
@@ -99,7 +98,7 @@ Every picture below was captured from the running app with its real model.
 
 ### Inside a neuron
 
-Point at a neuron to see its weights and the sum behind its output. Here, neuron 3 in the second hidden layer adds up its inputs (+9.251), applies its bias (−0.033) and passes on 9.218.
+Point at a neuron to see its weights and the sum behind its output. Here, neuron 3 in the second hidden layer adds up its inputs (+9.252), applies its bias (−0.033) and passes on 9.219.
 
 <img src="screenshots/02-neuron-inspector.png" alt="The inspector open on layer 2, neuron 3, showing its weights, each weight multiplied by its input, the bias and the total." width="100%">
 
@@ -128,7 +127,7 @@ The network is 85.8% sure that this 8 is a 9. Its second guess, at 13.4%, is the
   </tr>
   <tr>
     <td valign="top"><img src="screenshots/07-weight-map.png" alt="The map of the 160 output weights at epoch 20, with the weight from neuron 10 to digit 4 selected."></td>
-    <td valign="top"><img src="screenshots/09-mobile.png" alt="NeuroTrace on a phone-sized screen reading a handwritten 69."></td>
+    <td valign="top"><img src="screenshots/09-mobile.png" alt="NeuroTrace on a phone-sized screen reading a handwritten 9."></td>
   </tr>
 </table>
 
@@ -221,8 +220,6 @@ $$p_i = \frac{e^{z_i - \max(z)}}{\sum_{j=0}^{9} e^{z_j - \max(z)}}$$
 
 Softmax turns the ten raw scores into positive numbers that add up to 100%. The prediction is the digit with the largest one. Subtracting the largest score first leaves the answer unchanged and prevents overflow.
 
-For two digits, the network runs once for each. The confidence shown for the pair is the two probabilities multiplied together.
-
 ### Backpropagation and training
 
 Training repeats one loop: predict, measure the error, work out how each weight contributed to it, then adjust every weight slightly.
@@ -283,10 +280,9 @@ The 360 test images are never shifted and never used for training.
 
 Your strokes have to look like those images, so the page:
 
-1. groups the strokes into one or two digits, using their overlap and the gap between them;
-2. crops each digit to its ink;
-3. scales it to fit within 6.3 × 7.7 cells and centers it on the 8 × 8 grid;
-4. adds up the ink in each cell, multiplies it by 1.32 and limits it to 1.
+1. crops the drawing to its ink;
+2. scales it to fit within 6.3 × 7.7 cells and centers it on the 8 × 8 grid;
+3. adds up the ink in each cell, multiplies it by 1.32 and limits it to 1.
 
 ## Model parameters
 
@@ -402,10 +398,9 @@ python -m http.server 8000 --bind 127.0.0.1
 **A short tour**
 
 1. Draw one horizontal stroke, look at the prediction, then turn it into a 7.
-2. Leave a gap and write a second digit. Select either large numeral to see how it was read.
-3. Point at the biggest neuron and follow its sum.
-4. Press <kbd>M</kbd> to see a digit that the network gets wrong.
-5. Scroll to **How it learned**, press **Replay** and select a weight to follow.
+2. Point at the biggest neuron and follow its sum.
+3. Press <kbd>M</kbd> to see a digit that the network gets wrong.
+4. Scroll to **How it learned**, press **Replay** and select a weight to follow.
 
 ## Retraining the model
 
@@ -444,7 +439,7 @@ The script stops with an error if a check fails. It covers:
 - the eight known misreads and all 46 training checkpoints;
 - training replay, the epoch slider and weight selection;
 - the neuron inspector, including whether its sums match the network's output;
-- splitting strokes into one or two digits;
+- the crop frame and the spoken answer for a drawing;
 - drawing history, marking, undo and clear.
 
 It also writes the probabilities for all 360 test images to `pred.json`, which Git ignores. The tests use a stand-in for the page, so they don't check how it looks in a real browser.
@@ -453,7 +448,7 @@ It also writes the probabilities for all 360 test images to `pred.json`, which G
 
 - **Always answers with a digit.** It has no "not a number" option, so a scribble can still get a confident answer.
 - **Your handwriting is harder than the test.** The 97.78% comes from a random split of one dataset, so the same writers can appear in training and testing. Expect more mistakes on mouse and touch drawings.
-- **Two digits need a gap.** Digits that touch are read as one. Three or more are not supported: the closest ones are merged until two are left.
+- **One digit at a time.** Everything on the paper is read as a single digit, so a number such as 42 gets one answer, not two.
 - **Small writing loses detail.** The pen has a fixed width, so the loop of a small 6 can fill in and be read as a 4.
 - **The replay covers the output layer only.** Predictions always use the final model, including while you move through earlier epochs.
 - **Drawings aren't saved.** Your last five disappear when you reload the page.

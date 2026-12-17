@@ -1,6 +1,6 @@
 const fs=require('fs'),assert=require('assert')
 // A minimal stand-in for the page: elements remember what is set on them, drawing calls do nothing.
-const noop=()=>{},pixels=new Uint8Array(480*320*4)
+const noop=()=>{},pixels=new Uint8Array(320*320*4)
 const brush=new Proxy({getImageData:()=>({data:pixels}),createImageData:()=>({data:[]})},{get:(o,k)=>o[k]||noop,set:()=>true})
 class Element{
  constructor(){this.children=[];this.style={setProperty:noop};this.attributes={}}
@@ -9,7 +9,7 @@ class Element{
  setAttribute(name,value){this.attributes[name]=String(value)}
  getContext(){return brush}
  setPointerCapture(){}
- getBoundingClientRect(){return {left:0,top:0,width:480,height:320}}
+ getBoundingClientRect(){return {left:0,top:0,width:320,height:320}}
 }
 let els={},document={documentElement:{},createElement:()=>new Element(),createElementNS:()=>new Element(),getElementById:id=>els[id]??=new Element()}
 let matchMedia=()=>({matches:false}),requestAnimationFrame=noop
@@ -39,7 +39,7 @@ setFocus({l:1,i:4},true);assert.equal($('probename').textContent,'Layer 1, neuro
 
 // Drawing, undo and history
 $('clear').onclick();assert.equal(prediction,-1)
-for(let y=40;y<270;y++)for(let x=140;x<174;x++)pixels[4*(480*y+x)+3]=255
+for(let y=40;y<270;y++)for(let x=140;x<174;x++)pixels[4*(320*y+x)+3]=255
 const stroke=()=>{pad.onpointerdown({button:0,clientX:150,clientY:60});pad.onpointerup()}
 for(let i=0;i<7;i++){
  for(let j=0;j<2;j++)stroke()
@@ -51,17 +51,9 @@ for(let i=0;i<7;i++){
 stroke();stroke();undo();assert.equal(strokes.length,1);assert.equal(tests.length,5)
 undo();assert.equal(prediction,-1);assert.equal(tests.length,4)
 
-// Two digits: strokes split at the gap, and strokes of one digit stay together
-const four=[[[110,50],[80,170],[230,170]],[[190,90],[185,270]]],right=list=>list.map(s=>s.map(([x,y])=>[x+200,y]))
-const sizesOf=list=>{strokes=list;const [groups,count]=split();strokes=[];return [count,...groups.map(g=>g.list.length)]}
-assert.deepStrictEqual(sizesOf(four),[1,2])
-assert.deepStrictEqual(sizesOf([...right(four),...four]),[2,2,2])
-assert.deepStrictEqual(sizesOf([...four,[[300,60]]]),[1,2])
-assert.deepStrictEqual(sizesOf([[[60,50],[60,270]],[[160,50],[160,270]],[[300,50],[300,270]]]),[3,2,1])
-strokes=[...four,...right(four)];read('live');assert.equal(found.length,2);assert.equal(chosen,1)
-assert.equal($('num').children.length,2);assert(Math.abs(certainty()-found[0].sure*found[1].sure)<1e-12)
-choose(0);assert.equal(chosen,0);assert.equal($('verdict').className,'');$('clear').onclick();assert.equal(found.length,0)
-assert.equal(frames.length,2);assert.equal($('say').textContent.startsWith('Read as '),true)
+// One digit: the frame follows the crop, and the history and screen reader get the answer
+stroke();assert.equal(bracket.className.includes('on'),true);assert.equal($('say').textContent,'Read as '+prediction+', '+percent(layers[3][prediction])+' sure')
+assert.equal(answer(),String(prediction));assert.equal(certainty(),layers[3][prediction]);$('clear').onclick();assert.equal(crop,null)
 
 // Demo, mistakes and samples
 play.onclick();assert(timer!==null);play.onclick();assert.equal(timer,null)

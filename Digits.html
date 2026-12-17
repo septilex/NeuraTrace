@@ -66,10 +66,10 @@ header :focus-visible{outline-color:var(--blue)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* Stage: paper, network and verdict on one continuous field */
-#stage{display:grid;grid-template-columns:clamp(270px,26vw,480px) minmax(0,1fr) clamp(150px,15vw,290px);column-gap:clamp(20px,2.4vw,52px);position:relative;isolation:isolate;height:calc(100svh - 188px);min-height:500px;max-height:940px;padding:12px var(--gutter) 12px;align-items:center}
+#stage{display:grid;grid-template-columns:clamp(250px,23vw,430px) minmax(0,1fr) clamp(150px,15vw,290px);column-gap:clamp(20px,2.4vw,52px);position:relative;isolation:isolate;height:calc(100svh - 188px);min-height:500px;max-height:940px;padding:12px var(--gutter) 12px;align-items:center}
 #paper{display:grid;gap:12px}
 #sheet{position:relative}
-#pad{width:100%;aspect-ratio:3/2;border-radius:6px;background:var(--ivory);touch-action:none;cursor:crosshair;box-shadow:0 22px 44px -20px rgba(10,13,51,.6)}
+#pad{width:100%;aspect-ratio:1;border-radius:6px;background:var(--ivory);touch-action:none;cursor:crosshair;box-shadow:0 22px 44px -20px rgba(10,13,51,.6)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .row h2{font-size:22px}
 .row span{margin-right:-10px}
@@ -100,10 +100,6 @@ header :focus-visible{outline-color:var(--blue)}
 #verdict{display:grid;gap:4px;align-content:center}
 #num{font-size:clamp(170px,23vw,430px);line-height:.8;font-weight:800;font-stretch:125%;letter-spacing:-.06em;color:var(--yellow);margin:0 0 .09em -.02em;width:max-content}
 #num.none{color:var(--blue-deep)}
-#num.two{display:flex;gap:.04em;letter-spacing:0;font-size:clamp(92px,10.4vw,200px)}
-#num button{font:inherit;letter-spacing:inherit;line-height:inherit;min-height:0;padding:0;border-radius:4px;color:var(--ivory)}
-#num button:hover{color:#fff3b8}
-#num .on{color:var(--yellow)}
 #num:hover{cursor:default}
 #verdict.pending>*{opacity:0}
 #verdict>*{transition:opacity .2s}
@@ -150,8 +146,8 @@ header :focus-visible{outline-color:var(--blue)}
 #tests #tally{margin-top:14px;font-weight:600;color:var(--ivory)}
 #history{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.2vw,18px)}
 #history li{display:grid;gap:8px;align-content:start}
-.slot{aspect-ratio:3/2;border:2px solid #353a72;border-radius:6px}
-.shot{aspect-ratio:3/2;width:100%;height:auto;min-height:0;padding:0;border-radius:6px;background:var(--ivory);overflow:hidden;border:3px solid transparent}
+.slot{aspect-ratio:1;border:2px solid #353a72;border-radius:6px}
+.shot{aspect-ratio:1;width:100%;height:auto;min-height:0;padding:0;border-radius:6px;background:var(--ivory);overflow:hidden;border:3px solid transparent}
 .shot:hover{border-color:var(--blue)}
 .shot canvas{width:100%;height:100%}
 .now .shot{border-color:var(--yellow)}
@@ -224,7 +220,7 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 
 @media(min-width:1081px) and (max-height:760px){
   .tools button,.row button{min-height:38px}
   #paper{gap:8px}
-  #stage{grid-template-columns:clamp(250px,25vw,350px) minmax(0,1fr) clamp(140px,14vw,220px)}
+  #stage{grid-template-columns:clamp(230px,40svh,320px) minmax(0,1fr) clamp(140px,14vw,220px)}
   #num{font-size:clamp(150px,19vw,260px)}
 }
 @media(max-width:1260px){.brand{flex-direction:column;align-items:flex-start;gap:6px}.tagline{font-size:15px;line-height:1.2}#logo{height:46px}}
@@ -233,7 +229,6 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 
   #stage{height:auto;max-height:none;min-height:0;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px clamp(16px,5vw,56px);padding-top:24px}
   #verdict{grid-column:2;grid-row:1}
   #num{font-size:min(38vw,360px)}
-  #num.two{font-size:min(22vw,215px)}
   #netbox{grid-column:1/-1;height:clamp(420px,66vw,620px)}
   .mine,.learn{grid-template-columns:minmax(0,1fr)}
   #misses{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -256,7 +251,6 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 
   #status{grid-row:3;margin-top:-4px}
   #verdict{grid-column:1;grid-row:4;grid-template-columns:auto minmax(0,1fr);gap:2px 20px;min-height:112px}
   #num{grid-row:1/4;align-self:center;font-size:34vw;margin-bottom:0}
-  #num.two{font-size:29vw}
   #score{align-self:end;font-size:22px}
   #second,#truth{font-size:15px;line-height:1.3}
   #second:last-child{align-self:start}
@@ -358,10 +352,10 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 
 <div id="say" class="sr" aria-live="polite"></div>
 
 <main>
-<section id="stage" aria-label="Write a number and watch the network read it">
+<section id="stage" aria-label="Draw a digit and watch the network read it">
   <div id="paper">
-    <div class="row"><h2>Write a number</h2><span><button id="undo" title="Undo last stroke (Z)">Undo</button><button id="clear" title="Clear the paper (C)">Clear</button></span></div>
-    <div id="sheet"><canvas id="pad" aria-label="Paper. Write a number from 0 to 99 with a mouse, pen or finger."></canvas></div>
+    <div class="row"><h2>Write a digit</h2><span><button id="undo" title="Undo last stroke (Z)">Undo</button><button id="clear" title="Clear the paper (C)">Clear</button></span></div>
+    <div id="sheet"><canvas id="pad" aria-label="Paper. Draw one digit from 0 to 9 with a mouse, pen or finger."></canvas></div>
     <div id="status"></div>
     <div class="tools">
       <button id="next" title="Load the next test digit (N)">Next sample</button>
@@ -428,8 +422,8 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 
   <div class="cols3">
     <div><h3>2,778 learned numbers</h3>
       <table><thead><tr><th scope="col">Step</th><th scope="col">Function</th><th scope="col">Learned</th></tr></thead><tbody><tr><td>64 to 32</td><td>ReLU</td><td>2,080</td></tr><tr><td>32 to 16</td><td>ReLU</td><td>528</td></tr><tr><td>16 to 10</td><td>Softmax</td><td>170</td></tr><tr><td>Total</td><td></td><td>2,778</td></tr></tbody></table></div>
-    <div><h3>From paper to pixels</h3><p>The page crops each digit to the frame drawn around it, centres it and shrinks it to 8 × 8 brightness values. Those 64 numbers are all the network sees.</p><p>It only knows single digits, so the page splits a two-digit number at the gap and runs the network once for each half.</p><p>Everything runs on your device. Drawing never changes the weights.</p></div>
-    <div><h3>How far to trust it</h3><p>The ten percentages always add up to 100%, so even a scribble gets a digit, sometimes with high confidence.</p><p>The test score comes from a random split of one dataset. Mouse and finger drawings look different, so expect more mistakes on yours, and more again with two digits, because both must be right.</p></div>
+    <div><h3>From paper to pixels</h3><p>The page crops your drawing to the frame drawn around it, centres it and shrinks it to 8 × 8 brightness values. Those 64 numbers are all the network sees.</p><p>Everything runs on your device. Drawing never changes the weights.</p></div>
+    <div><h3>How far to trust it</h3><p>The ten percentages always add up to 100%, so even a scribble gets a digit, sometimes with high confidence.</p><p>The test score comes from a random split of one dataset. Mouse and finger drawings look different, so expect more mistakes on yours.</p></div>
     <div><h3>Training</h3><p id="stats"></p><p>The replay shows recorded weights from the output layer. Predictions always use the final model.</p></div>
     <div><h3>Data</h3><p><a href="https://doi.org/10.24432/C50P49">Optical Recognition of Handwritten Digits</a> by E. Alpaydin and C. Kaynak, UCI Machine Learning Repository, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, using the copy in scikit-learn.</p></div>
     <div><h3>Shortcuts</h3><ul class="keys"><li><kbd>C</kbd>Clear</li><li><kbd>Z</kbd>Undo stroke</li><li><kbd>N</kbd>Next sample</li><li><kbd>M</kbd>Mistake</li><li><kbd>P</kbd>Play demo</li><li><kbd>F</kbd>Full screen</li></ul></div>
@@ -514,10 +508,10 @@ function magnifier(draw){
  return lens
 }
 
-/* ---------- Paper: what you draw, and a hidden copy of each digit for the network ---------- */
-const pad=$('pad'),WIDE=480,HIGH=320
-let strokes=[],found=[],chosen=0,down=false,example=false,index=45,mistake=0
-const copies=[0,1].map(()=>{const el=document.createElement('canvas');el.width=WIDE;el.height=HIGH;return {g:el.getContext('2d',{willReadFrequently:true}),list:[],done:[],digit:null}})
+/* ---------- Paper: what you draw, and the hidden 320 px copy the network reads ---------- */
+const pad=$('pad'),SIZE=320,ink=document.createElement('canvas');ink.width=ink.height=SIZE
+const pen=ink.getContext('2d',{willReadFrequently:true})
+let strokes=[],crop=null,down=false,example=false,index=45,mistake=0
 // The network's copy uses plain round segments, so its pixels never depend on screen size.
 function segment(g,a,b){g.lineWidth=32;g.lineCap='round';g.strokeStyle='#f6f5ed';g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}
 // The visible copy is smoothed through the midpoints of the same points. Points that nearly
@@ -553,108 +547,51 @@ function glyph(i){
  g.putImageData(img,0,0);return glyphs[i]=out
 }
 function paper(){
- const [g,w]=fit(pad),k=w/WIDE;g.scale(k,k);g.clearRect(0,0,WIDE,HIGH)
- // A printed field in pale blue, like the boxes on machine-read forms.
+ const [g,w]=fit(pad),k=w/SIZE;g.scale(k,k);g.clearRect(0,0,SIZE,SIZE)
+ // An 8 × 8 field in pale blue, like the printing on machine-read forms.
  g.strokeStyle='#d5dafb';g.lineWidth=1/k;g.beginPath()
- for(let i=1;i<12;i++){g.moveTo(30+i*35,20);g.lineTo(30+i*35,300)}
- for(let i=1;i<8;i++){g.moveTo(30,20+i*35);g.lineTo(450,20+i*35)}
- g.stroke();g.strokeStyle='#8f9cf8';g.lineWidth=2/k;g.strokeRect(30,20,420,280)
- if(example)g.drawImage(glyph(index),(WIDE-HIGH)/2,0,HIGH,HIGH)
+ for(let i=1;i<8;i++){g.moveTo(20+i*35,20);g.lineTo(20+i*35,300);g.moveTo(20,20+i*35);g.lineTo(300,20+i*35)}
+ g.stroke();g.strokeStyle='#8f9cf8';g.lineWidth=2/k;g.strokeRect(20,20,280,280)
+ if(example)g.drawImage(glyph(index),0,0,SIZE,SIZE)
  else trail(g,strokes)
  $('undo').disabled=!strokes.length
 }
 
-// The brackets around each digit show exactly what is cropped. `scan` sweeps a line down them.
-const frames=[0,1].map(()=>{const el=make('i',{className:'frame'});$('sheet').append(el);return el})
-function frameDigits(scan){
- frames.forEach((el,k)=>{
-  const crop=!down&&!example&&found[k]?.crop
-  el.className='frame'+(crop?' on':'')+(k===chosen?' active':'')+(crop&&scan?' scan':'')
-  if(!crop)return
-  const [x,y,w,h]=crop;Object.assign(el.style,{left:(x-6)/WIDE*100+'%',top:(y-6)/HIGH*100+'%',width:(w+12)/WIDE*100+'%',height:(h+12)/HIGH*100+'%'})
- })
+// The brackets around the digit show exactly what is cropped. `scan` sweeps a line down them.
+const bracket=make('i',{className:'frame'});$('sheet').append(bracket)
+function frameDigit(scan){
+ const on=crop&&!down&&!example
+ bracket.className='frame'+(on?' on active':'')+(on&&scan?' scan':'')
+ if(!on)return
+ const [x,y,w,h]=crop;Object.assign(bracket.style,{left:(x-6)/SIZE*100+'%',top:(y-6)/SIZE*100+'%',width:(w+12)/SIZE*100+'%',height:(h+12)/SIZE*100+'%'})
 }
 
-/* ---------- Finding one or two digits in the strokes ---------- */
-// Evenly spaced points along a stroke, for measuring how close two strokes come.
-function beadsOn(s){
- const out=[s[0]]
- for(let i=1;i<s.length;i++){
-  const [x,y]=out.at(-1),dx=s[i][0]-x,dy=s[i][1]-y,n=Math.floor(Math.hypot(dx,dy)/5)
-  for(let k=1;k<=n;k++)out.push([x+dx*k/n,y+dy*k/n])
- }
- return out
-}
-// Strokes belong to one digit if they share much of their width, or if their centre lines nearly meet.
-function together(a,b){
- const shared=Math.min(a.hi,b.hi)-Math.max(a.lo,b.lo)
- if(shared>=0&&shared>=.45*Math.min(a.hi-a.lo,b.hi-b.lo))return true
- return shared>-14&&a.beads.some(([x,y])=>b.beads.some(([u,v])=>Math.hypot(x-u,y-v)<14))
-}
-function join(a,b){return {list:strokes.filter(s=>a.list.includes(s)||b.list.includes(s)),beads:[...a.beads,...b.beads],lo:Math.min(a.lo,b.lo),hi:Math.max(a.hi,b.hi),size:Math.max(a.size,b.size)}}
-function split(){
- let groups=[]
- for(const s of strokes){
-  const beads=beadsOn(s),xs=beads.map(p=>p[0]),ys=beads.map(p=>p[1]),lo=Math.min(...xs),hi=Math.max(...xs)
-  let now={list:[s],beads,lo,hi,size:Math.max(hi-lo,Math.max(...ys)-Math.min(...ys))},mate
-  while(mate=groups.find(g=>together(g,now))){groups=groups.filter(g=>g!==mate);now=join(mate,now)}
-  groups.push(now)
- }
- // Ignore stray specks beside a real digit, including the first touch of the next one.
- if(groups.some(g=>g.size>=24))groups=groups.filter(g=>g.size>=24)
- groups.sort((a,b)=>a.lo+a.hi-b.lo-b.hi)
- const count=groups.length
- while(groups.length>2){
-  const gaps=groups.slice(1).map((g,i)=>g.lo-groups[i].hi),i=gaps.indexOf(Math.min(...gaps))
-  groups.splice(i,2,join(groups[i],groups[i+1]))
- }
- return [groups,count]
-}
-// Crop, centre and shrink one digit to 8 × 8 values.
-function measure(g){
- let buf=g.getImageData(0,0,WIDE,HIGH).data,L=WIDE,T=HIGH,R=0,B=0
- for(let i=0;i<WIDE*HIGH;i++)if(buf[4*i+3]>30){let x=i%WIDE,y=i/WIDE|0;L=Math.min(L,x);R=Math.max(R,x);T=Math.min(T,y);B=Math.max(B,y)}
- let w=R-L+1,h=B-T+1;if(w<=0)return null
- let s=Math.min(6.3/w,7.7/h),values=Array(64).fill(0)
- for(let y=T;y<=B;y++)for(let x=L;x<=R;x++){let j=Math.floor(4+(x-(L+R)/2)*s)+8*Math.floor(4+(y-(T+B)/2)*s);values[j]+=buf[(y*WIDE+x)*4+3]/255*s*s}
- return recognise(values.map(a=>Math.min(1,a*1.32)),[L,T,w,h])
-}
-function recognise(values,crop){const p=infer(values)[3];return {values,crop,digit:best(p),sure:Math.max(...p)}}
-// Keep a hidden copy up to date, drawing only the segments it does not have yet.
-function capture(copy,list){
- const {g}=copy
- if(copy.list.length>list.length||copy.list.some((s,i)=>s!==list[i])){g.clearRect(0,0,WIDE,HIGH);copy.list=[];copy.done=[]}
- let fresh=copy.list.length!==list.length
- list.forEach((s,i)=>{
-  for(let n=copy.done[i]||0;n<s.length;n++){segment(g,n?s[n-1]:[s[0][0]+.1,s[0][1]],s[n]);fresh=true}
-  copy.done[i]=s.length
- })
- copy.list=list.slice()
- if(fresh)copy.digit=measure(g)
- return copy.digit
-}
+/* ---------- Reading the drawing ---------- */
+// Crop the ink, centre it and shrink it to 8 × 8 values.
 function read(mode){
- const [groups,count]=split()
- found=groups.map((g,k)=>capture(copies[k],g.list)).filter(Boolean)
- if(!found.length)return reset()
- const writing=groups.findIndex(g=>g.list.includes(strokes.at(-1)))
- chosen=mode==='wave'?0:clamp(writing<0?chosen:writing,0,found.length-1)
- render(found[chosen].values,mode)
- const [,,w,h]=found[0].crop
- $('status').textContent=count>2?'It reads up to two digits at a time.':found.length>1?'Two digits. Select one to see how it was read.':w>1.1*h?'Two digits? Leave a bigger gap between them.':'Reading as you write'
+ let buf=pen.getImageData(0,0,SIZE,SIZE).data,L=SIZE,T=SIZE,R=0,B=0
+ for(let i=0;i<SIZE*SIZE;i++)if(buf[4*i+3]>30){let x=i%SIZE,y=i/SIZE|0;L=Math.min(L,x);R=Math.max(R,x);T=Math.min(T,y);B=Math.max(B,y)}
+ let w=R-L+1,h=B-T+1;if(w<=0)return reset()
+ let s=Math.min(6.3/w,7.7/h),values=Array(64).fill(0)
+ for(let y=T;y<=B;y++)for(let x=L;x<=R;x++){let j=Math.floor(4+(x-(L+R)/2)*s)+8*Math.floor(4+(y-(T+B)/2)*s);values[j]+=buf[(y*SIZE+x)*4+3]/255*s*s}
+ crop=[L,T,w,h]
+ render(values.map(a=>Math.min(1,a*1.32)),mode);$('status').textContent='Reading as you write'
 }
-// Send the other digit of the pair through the network.
-function choose(k){if(k===chosen||!found[k])return;chosen=k;render(found[k].values,'swap');frameDigits();wobble($('num').children[k],4)}
-function blankPaper(){strokes=[];found=[];chosen=0;current=null}
-function reset(){blankPaper();example=false;render(Array(64).fill(0));$('status').textContent='From 0 to 99. Leave a gap between digits.';paper();frameDigits();markCurrent()}
-function show(i){blankPaper();example=true;index=i;found=[recognise(sample(i),null)];render(sample(i),'wave');$('status').textContent='Test image '+(i+1)+' of 360, labelled '+model.labels[i];paper();frameDigits();markCurrent()}
-function addPoint(e){const r=pad.getBoundingClientRect();strokes.at(-1).push([(e.clientX-r.left)*WIDE/r.width,(e.clientY-r.top)*HIGH/r.height])}
+function blankPaper(){strokes=[];crop=null;current=null;pen.clearRect(0,0,SIZE,SIZE)}
+function reset(){blankPaper();example=false;render(Array(64).fill(0));$('status').textContent='Draw any digit from 0 to 9';paper();frameDigit();markCurrent()}
+function show(i){blankPaper();example=true;index=i;render(sample(i),'wave');$('status').textContent='Test image '+(i+1)+' of 360, labelled '+model.labels[i];paper();frameDigit();markCurrent()}
+// Redraw the hidden copy from a list of strokes, for Undo and for drawings put back on the paper.
+function retrace(list){pen.clearRect(0,0,SIZE,SIZE);for(const s of list)s.forEach((p,i)=>segment(pen,i?s[i-1]:[p[0]+.1,p[1]],p))}
+function addPoint(e){
+ const r=pad.getBoundingClientRect(),s=strokes.at(-1),p=[(e.clientX-r.left)*SIZE/r.width,(e.clientY-r.top)*SIZE/r.height]
+ segment(pen,s.at(-1)||[p[0]+.1,p[1]],p);s.push(p)
+}
 pad.onpointerdown=e=>{
  if(e.isPrimary===false||e.button!==0)return
  // The paper may still be wobbling after Clear: hold it still so ink lands under the pen.
  $('sheet').getAnimations?.().forEach(a=>a.cancel())
  stopDemo();unpin();if(example)reset()
- pad.setPointerCapture(e.pointerId);down=true;strokes.push([]);addPoint(e);read('live');paper();frameDigits();ripple()
+ pad.setPointerCapture(e.pointerId);down=true;strokes.push([]);addPoint(e);read('live');paper();frameDigit();ripple()
 }
 pad.onpointermove=e=>{
  if(!down||e.isPrimary===false)return
@@ -663,14 +600,12 @@ pad.onpointermove=e=>{
 function ripple(){
  if(motion.matches)return
  const [x,y]=strokes.at(-1)[0],el=make('i',{className:'ripple',onanimationend:()=>el.remove()})
- Object.assign(el.style,{left:x/WIDE*100+'%',top:y/HIGH*100+'%'});$('sheet').append(el)
+ Object.assign(el.style,{left:x/SIZE*100+'%',top:y/SIZE*100+'%'});$('sheet').append(el)
 }
 function finishStroke(){
  if(!down)return
- down=false;paper();frameDigits(true)
+ down=false;paper();frameDigit(true)
  if(prediction<0||example)return
- // Small writing fills in under the thick pen, so loops such as the one in a 6 disappear.
- if(found.length>1&&Math.max(...found.map(f=>f.crop[3]))<190)$('status').textContent='Two digits. Write larger for a better reading.'
  pulse();log()
 }
 pad.onlostpointercapture=pad.onpointercancel=pad.onpointerup=finishStroke
@@ -678,7 +613,7 @@ function undo(){
  if(down||!strokes.length)return
  const entry=current,rest=strokes.slice(0,-1)
  if(!rest.length){tests=tests.filter(t=>t!==entry);return reset()}
- strokes=rest;read('live');paper();frameDigits();log()
+ strokes=rest;retrace(rest);read('live');paper();frameDigit();log()
 }
 
 /* ---------- Network geometry: each layer is a wavefront spreading out from the pixels ---------- */
@@ -760,33 +695,27 @@ function render(x,mode='live'){
  const p=layers[3];prediction=blank?-1:best(p)
  level=layers.map((a,l)=>{const m=l?Math.max(...a)||1:1;return a.map(v=>v/m)})
  lit=blank?[]:strongest()
- const moving=(mode==='wave'||mode==='swap')&&!motion.matches&&!blank
- wave=moving?{start:performance.now(),before,grow:true,quiet:mode==='swap'}:null;dirty=true
+ const moving=mode==='wave'&&!motion.matches&&!blank
+ wave=moving?{start:performance.now(),before,grow:true}:null;dirty=true
  verdict(blank,p,moving);labels();if(focus)inspect();queue()
 }
 function pulse(){if(!motion.matches){wave={start:performance.now(),before:level,grow:false};queue()}}
-const answer=()=>found.map(f=>f.digit).join(''),certainty=()=>found.reduce((all,f)=>all*f.sure,1)
+const answer=()=>prediction<0?'':String(prediction),certainty=()=>prediction<0?0:layers[3][prediction]
 let shown=''
 function verdict(blank,p,moving){
  delete runs.score
- const num=$('num'),order=p.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]),truth=$('truth'),two=found.length>1,changed=answer()!==shown
- shown=answer();num.className=blank?'none':two?'two':''
- if(!two){num.replaceChildren();num.textContent=blank?'–':shown}
- else{
-  if(num.children.length!==2)num.replaceChildren(...[0,1].map(k=>make('button',{title:'Show how this digit was read',onclick:()=>choose(k)})))
-  found.forEach((f,k)=>{const el=num.children[k];el.textContent=f.digit;el.className=k===chosen?'on':'';el.setAttribute('aria-pressed',k===chosen)})
- }
+ const num=$('num'),order=p.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]),truth=$('truth'),changed=answer()!==shown
+ shown=answer();num.className=blank?'none':'';num.textContent=blank?'–':shown
  $('score').textContent=blank?'Nothing yet':percent(certainty())+' sure'
- $('second').textContent=blank?'The answer appears here as you write.':two?found.map(f=>f.digit+' at '+percent(f.sure)).join(', '):'Next guess: '+order[1][1]+', at '+percent(order[1][0])
+ $('second').textContent=blank?'The answer appears here as you write.':'Next guess: '+order[1][1]+', at '+percent(order[1][0])
  truth.className='';truth.textContent=''
  if(example&&!blank){const label=model.labels[index],ok=label===prediction;truth.className=ok?'':'wrong';truth.innerHTML=(ok?TICK:CROSS)+'<span>'+(ok?'Correct':'Misread. It is labelled '+label)+'</span>'}
- $('verdict').className=moving&&!wave.quiet?'pending':'';fillBars()
+ $('verdict').className=moving?'pending':'';fillBars()
  if(!moving&&!blank&&changed)enter(420)
 }
 function enter(duration){if(!motion.matches)$('num').animate?.([{opacity:0,transform:'translateY(26%) rotate(-7deg) scale(.6)'},{opacity:1,transform:'none'}],{duration,easing:SPRING})}
 // The signal has reached the last layer, so show the answer.
 function arrive(){wave.arrived=true;$('verdict').className='';fillBars()
- if(wave.quiet)return
  const sure=certainty();enter(750);tween('score',650,k=>{$('score').textContent=percent(sure*k)+' sure'})
  if($('truth').className==='wrong')wobble($('truth'),3)
 }
@@ -973,13 +902,13 @@ function log(){
  $('say').textContent='Read as '+answer()+', '+percent(certainty())+' sure'
 }
 function recall(test){
- stopDemo();blankPaper();example=false;current=test;strokes=test.strokes.slice();read('wave');paper();frameDigits(true);markCurrent();toStage()
+ stopDemo();blankPaper();example=false;current=test;strokes=test.strokes.slice();retrace(strokes);read('wave');paper();frameDigit(true);markCurrent();toStage()
 }
 function drawTests(fresh){
  $('history').replaceChildren(...Array.from({length:5},(_,k)=>{
   const t=tests[k]
   if(!t)return make('li',{},make('div',{className:'slot'}))
-  const thumb=make('canvas',{width:WIDE/2,height:HIGH/2}),g=thumb.getContext('2d');g.scale(.5,.5);trail(g,t.strokes)
+  const thumb=make('canvas',{width:200,height:200}),g=thumb.getContext('2d');g.scale(200/SIZE,200/SIZE);trail(g,t.strokes)
   const shot=make('button',{className:'shot',title:'Put this drawing back on the paper',onclick:()=>recall(t)},thumb);shot.setAttribute('aria-label','Drawing read as '+t.prediction+'. Put it back on the paper.')
   const said=make('div',{className:'said',textContent:'Read as'});said.append(make('b',{textContent:t.prediction}),percent(t.score))
   const button=(mark,name,icon)=>{
@@ -1186,7 +1115,7 @@ function press(key){const el=keycaps[key];if(el){el.className='hit';setTimeout((
 const keycaps={}
 
 /* ---------- Start: open on a real test digit so the network is already at work ---------- */
-function resize(){layout();paper();frameDigits();layWall();drawPlots();glide();if(focus)inspect()}
+function resize(){layout();paper();frameDigit();layWall();drawPlots();glide();if(focus)inspect()}
 show(index);drawPlots();timeline();resize()
 if(typeof ResizeObserver!=='undefined'){let due=0;const sized=new ResizeObserver(()=>{cancelAnimationFrame(due);due=requestAnimationFrame(resize)});[box,pad,wall,$('loss')].forEach(el=>sized.observe(el))}
 document.fonts?.ready?.then(layWall)

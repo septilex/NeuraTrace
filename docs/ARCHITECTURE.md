@@ -46,8 +46,6 @@ flowchart TB
     class H answer
 ```
 
-For a two-digit number, the steps from "8 × 8 pixel input" onward run once for each digit.
-
 ## The training pipeline
 
 [`train.py`](../train.py) runs from top to bottom with no options.
@@ -101,7 +99,7 @@ The page recalculates the test result itself. When it loads, it runs all 360 ima
 | Shared helpers | Colors, formatting, canvas sizing | `fit`, `square`, `tip` |
 | Small motion helpers | Timed changes and magnifiers | `tween`, `wobble`, `magnifier` |
 | Paper | Visible ink and the hidden copies the network reads | `paper`, `trail`, `segment`, `frameDigits` |
-| Finding digits | Grouping strokes and making 8 × 8 input | `split`, `together`, `measure`, `capture`, `read` |
+| Reading the drawing | Making the 8 × 8 input from the ink | `read`, `retrace`, `addPoint` |
 | Network geometry | Positions of neurons and connections | `layout`, `bezier`, `slice` |
 | Network state and drawing | Current activations, the answer and painting | `render`, `strongest`, `verdict`, `paint`, `frame` |
 | Inspecting neurons | Pointer, touch and keyboard inspection | `nearest`, `setFocus`, `inspect` |
@@ -117,7 +115,7 @@ Everything that can change the input ends in one function, `render(x)`. It recei
 
 ```mermaid
 flowchart LR
-    P["Paper<br>strokes"] --> R["read()<br>split and measure"]
+    P["Paper<br>strokes"] --> R["read()<br>crop and shrink"]
     S["Samples, mistakes,<br>demo, test wall"] --> Q["show(i)"]
     R --> X["render(x)<br>64 values"]
     Q --> X
@@ -140,9 +138,8 @@ The main shared state is small:
 
 | Name | Holds |
 | --- | --- |
-| `strokes` | Points of the current drawing, in paper units (480 × 320) |
-| `found` | One entry per digit: its 64 values, crop, prediction and confidence |
-| `chosen` | Which of the two digits the network is showing |
+| `strokes` | Points of the current drawing, in paper units (320 × 320) |
+| `crop` | The box around the ink: left, top, width and height |
 | `latest`, `layers` | The current input and the activations of all four layers |
 | `focus`, `pinned` | The neuron being inspected |
 | `epoch`, `unit`, `digit` | The position in the training replay and the selected weight |
@@ -151,16 +148,9 @@ The training replay is separate. It reads recorded values and never touches the 
 
 ## Reading a drawing
 
-**Two copies of the ink.** The visible paper shows a smoothed, high-resolution line. The network reads a hidden 480 × 320 canvas drawn from the same points with a 32-unit pen. Visual changes to the paper therefore can't change a prediction.
+**Two copies of the ink.** The visible paper shows a smoothed, high-resolution line. The network reads a hidden 320 × 320 canvas, drawn with a 32-unit pen as each point arrives. Visual changes to the paper therefore can't change a prediction.
 
-**Grouping strokes.** `split()` decides which strokes belong to the same digit. Two groups are joined when either condition is true:
-
-- they overlap sideways by at least 45% of the narrower one;
-- their center lines come within 14 units of each other.
-
-Groups smaller than 24 units are ignored if a larger one exists. If more than two groups remain, the closest neighbors are joined until two are left, and the page says that it reads up to two digits.
-
-**Making the 8 × 8 input.** `measure()` handles each group:
+**Making the 8 × 8 input.** `read()` runs after every pen movement:
 
 1. Find the bounding box of the ink.
 2. Choose the scale `min(6.3 / width, 7.7 / height)`, so the digit fills most of the grid without being stretched.
@@ -180,7 +170,7 @@ z = k·U + d              10 scores
 p = softmax(z)           10 probabilities
 ```
 
-The prediction is the position of the largest value in `p`. For two digits, the confidence of the pair is the product of the two largest probabilities.
+The prediction is the position of the largest value in `p`, and the confidence shown is that value.
 
 ## Drawing the network
 
